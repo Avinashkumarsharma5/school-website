@@ -3,84 +3,51 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SSVM HIGH SCHOOL</title>
+    <title>SSVM High School - Excellence in Education</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2563eb;
+            --secondary: #f59e0b;
+            --accent: #dc2626;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Reset and Base Styles */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        :root {
-            --primary: #1a4b8c;
-            --secondary: #f8b739;
-            --accent: #e63946;
-            --light: #f8f9fa;
-            --dark: #343a40;
-            --gray: #6c757d;
-            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s ease;
+            font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
 
         body {
-            background-color: #f5f5f5;
+            background: var(--light);
             color: var(--dark);
             line-height: 1.6;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        ul {
-            list-style: none;
+            overflow-x: hidden;
         }
 
         .container {
-            width: 90%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 12px 24px;
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: var(--transition);
-        }
-
-        .btn:hover {
-            background-color: #0d3a73;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background-color: var(--secondary);
-            color: var(--dark);
-        }
-
-        .btn-secondary:hover {
-            background-color: #e6a328;
+            padding: 0 20px;
         }
 
         .section {
-            padding: 60px 0;
+            padding: 80px 0;
         }
 
         .section-title {
             text-align: center;
-            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 50px;
             position: relative;
-            font-size: 2rem;
         }
 
         .section-title::after {
@@ -88,36 +55,46 @@
             display: block;
             width: 80px;
             height: 4px;
-            background-color: var(--secondary);
-            margin: 10px auto;
+            background: var(--secondary);
+            margin: 15px auto 0;
+            border-radius: 2px;
         }
 
-        .card {
-            background-color: white;
+        .btn {
+            padding: 14px 30px;
             border-radius: 8px;
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            transition: var(--transition);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        .btn-primary {
+            background: white;
+            color: var(--primary);
         }
 
-        /* Header Styles */
-        header {
-            background-color: white;
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
 
-        .header-top {
-            background-color: var(--primary);
+        .btn-secondary {
+            background: var(--secondary);
             color: white;
-            padding: 8px 0;
+        }
+
+        .btn-secondary:hover {
+            background: #d97706;
+            transform: translateY(-3px);
+        }
+
+        /* Header Top */
+        .header-top {
+            background: var(--dark);
+            color: white;
+            padding: 12px 0;
             font-size: 0.9rem;
         }
 
@@ -125,15 +102,34 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
         }
 
         .contact-info span {
             margin-right: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .social-icons a {
-            margin-left: 10px;
+        .social-links a {
             color: white;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        /* Main Header */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
 
         .main-header {
@@ -149,83 +145,67 @@
         .logo {
             display: flex;
             align-items: center;
+            gap: 15px;
         }
 
-        .logo img {
+        .logo-img {
+            width: 60px;
             height: 60px;
-            margin-right: 15px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
         }
 
         .logo-text h1 {
-            font-size: 1.8rem;
             color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
         }
 
         .logo-text p {
-            font-size: 0.9rem;
-            color: var(--gray);
+            color: #64748b;
+            font-size: 0.85rem;
         }
 
         nav ul {
             display: flex;
+            list-style: none;
+            gap: 30px;
         }
 
-        nav ul li {
-            margin-left: 25px;
+        nav a {
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
             position: relative;
         }
 
-        nav ul li a {
-            font-weight: 600;
-            color: var(--dark);
-            transition: var(--transition);
-            padding: 5px 0;
-        }
-
-        nav ul li a:hover {
+        nav a:hover {
             color: var(--primary);
         }
 
-        .dropdown {
-            position: relative;
-        }
-
-        .dropdown-content {
+        nav a::after {
+            content: '';
             position: absolute;
-            top: 100%;
+            bottom: -5px;
             left: 0;
-            background-color: white;
-            min-width: 200px;
-            box-shadow: var(--shadow);
-            border-radius: 4px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(10px);
-            transition: var(--transition);
-            z-index: 100;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
         }
 
-        .dropdown:hover .dropdown-content {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
+        nav a:hover::after {
+            width: 100%;
         }
 
-        .dropdown-content li {
-            margin: 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .dropdown-content li:last-child {
-            border-bottom: none;
-        }
-
-        .dropdown-content li a {
-            display: block;
-            padding: 12px 15px;
-        }
-
-        .mobile-menu-btn {
+        .mobile-menu {
             display: none;
             font-size: 1.5rem;
             cursor: pointer;
@@ -234,321 +214,500 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(rgba(26, 75, 140, 0.8), rgba(26, 75, 140, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
+            background: linear-gradient(rgba(37, 99, 235, 0.9), rgba(37, 99, 235, 0.8)),
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200') center/cover;
             color: white;
-            padding: 100px 0;
+            padding: 120px 0;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
 
         .hero h2 {
-            font-size: 2.5rem;
+            font-size: 3rem;
             margin-bottom: 20px;
+            animation: fadeInUp 1s;
         }
 
         .hero p {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
             max-width: 700px;
             margin: 0 auto 30px;
+            animation: fadeInUp 1s 0.2s backwards;
         }
 
-        .hero-btns {
+        .btn-group {
             display: flex;
-            justify-content: center;
             gap: 15px;
-        }
-
-        /* Notice Board */
-        .notice-board {
-            background-color: var(--light);
-        }
-
-        .notice-container {
-            display: flex;
-            gap: 30px;
-        }
-
-        .notice-main {
-            flex: 2;
-        }
-
-        .notice-sidebar {
-            flex: 1;
-        }
-
-        .notice-scroll {
-            background-color: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-            max-height: 400px;
-            overflow-y: auto;
-        }
-
-        .notice-item {
-            padding: 15px 0;
-            border-bottom: 1px solid #eee;
-        }
-
-        .notice-item:last-child {
-            border-bottom: none;
-        }
-
-        .notice-date {
-            color: var(--primary);
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .notice-title {
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-
-        .upcoming-events {
-            background-color: white;
-            border-radius: 8px;
-            padding: 20px;
-            box-shadow: var(--shadow);
-        }
-
-        .event-item {
-            display: flex;
-            margin-bottom: 15px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .event-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .event-date {
-            background-color: var(--primary);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
             justify-content: center;
-            align-items: center;
-            margin-right: 15px;
-            flex-shrink: 0;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s 0.4s backwards;
         }
 
-        .event-day {
-            font-size: 1.5rem;
-            font-weight: 700;
-            line-height: 1;
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
-        .event-month {
-            font-size: 0.8rem;
-            text-transform: uppercase;
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
         }
 
-        /* About Section */
-        .about-content {
+        .feature-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
             display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* News Ticker */
+        .news-ticker {
+            background: var(--primary);
+            color: white;
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .ticker-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .ticker-label {
+            background: var(--secondary);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-right: 20px;
+            white-space: nowrap;
+        }
+        
+        .ticker-content {
+            flex-grow: 1;
+            overflow: hidden;
+        }
+        
+        .ticker-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            animation: ticker-scroll 20s linear infinite;
+        }
+        
+        .ticker-list li {
+            white-space: nowrap;
+            padding: 0 20px;
+        }
+        
+        @keyframes ticker-scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Principal Message */
+        .principal-message {
+            background: white;
+            padding: 60px 0;
+        }
+        
+        .message-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
             gap: 40px;
             align-items: center;
         }
-
-        .about-text {
-            flex: 1;
-        }
-
-        .about-text h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: var(--primary);
-        }
-
-        .about-text p {
-            margin-bottom: 20px;
-        }
-
-        .about-image {
-            flex: 1;
-            border-radius: 8px;
+        
+        .principal-photo {
+            border-radius: 15px;
             overflow: hidden;
-            box-shadow: var(--shadow);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
         }
-
-        .about-image img {
+        
+        .principal-photo img {
             width: 100%;
             height: auto;
             display: block;
         }
-
-        .about-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .feature-card {
-            text-align: center;
-            padding: 30px 20px;
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
+        
+        .message-content h3 {
             color: var(--primary);
-            margin-bottom: 15px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
         }
-
-        .feature-card h3 {
-            margin-bottom: 15px;
-            color: var(--primary);
+        
+        .message-content p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
         }
-
-        /* Academics Section */
-        .academics {
-            background-color: var(--light);
-        }
-
-        .academics-tabs {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #ddd;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            padding: 12px 25px;
-            background: none;
-            border: none;
+        
+        .principal-signature {
             font-weight: 600;
-            color: var(--gray);
-            cursor: pointer;
-            transition: var(--transition);
-            border-bottom: 3px solid transparent;
+            color: var(--dark);
+            margin-top: 20px;
         }
 
-        .tab-btn.active {
-            color: var(--primary);
-            border-bottom: 3px solid var(--primary);
+        /* Events Section */
+        .events-section {
+            background: var(--light);
+            padding: 80px 0;
         }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .curriculum-grid {
+        
+        .events-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
+            gap: 30px;
         }
-
-        .curriculum-card {
+        
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .event-date {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .event-day {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .event-month {
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .event-content {
             padding: 25px;
         }
-
-        .curriculum-card h3 {
+        
+        .event-content h3 {
             color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .event-content p {
+            color: #64748b;
             margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .event-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #94a3b8;
+            font-size: 0.9rem;
         }
 
-        .curriculum-card ul {
-            margin-left: 20px;
-            margin-bottom: 15px;
+        /* About Section */
+        .about-section {
+            background: white;
         }
 
-        .curriculum-card li {
-            margin-bottom: 8px;
-            list-style-type: disc;
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: #64748b;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
+
+        .about-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 15px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
         /* Faculty Section */
+        .faculty-section {
+            background: white;
+            padding: 80px 0;
+        }
+        
         .faculty-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
+            gap: 30px;
         }
-
+        
         .faculty-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
             text-align: center;
-            padding: 20px;
         }
-
-        .faculty-img {
-            width: 150px;
-            height: 150px;
-            border-radius: 50%;
+        
+        .faculty-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .faculty-photo {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .faculty-photo img {
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            margin: 0 auto 15px;
-            border: 5px solid var(--light);
         }
-
-        .faculty-name {
-            font-weight: 700;
-            margin-bottom: 5px;
-            font-size: 1.2rem;
+        
+        .faculty-content {
+            padding: 25px;
         }
-
-        .faculty-subject {
+        
+        .faculty-content h3 {
             color: var(--primary);
-            margin-bottom: 10px;
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .faculty-subject {
+            color: var(--secondary);
             font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .faculty-content p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .faculty-exp {
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        /* Academics Section */
+        .academics-section {
+            background: var(--light);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .program-img {
+            height: 200px;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .program-content ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .program-content li {
+            padding: 8px 0;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-content li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-weight: bold;
         }
 
         /* Gallery Section */
-        .gallery {
-            background-color: var(--light);
+        .gallery-section {
+            background: white;
         }
 
         .gallery-filters {
             display: flex;
             justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
+            gap: 15px;
             margin-bottom: 30px;
+            flex-wrap: wrap;
         }
-
+        
         .filter-btn {
-            padding: 8px 15px;
-            background-color: white;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 30px;
             cursor: pointer;
-            transition: var(--transition);
+            transition: all 0.3s;
+            font-weight: 600;
         }
-
+        
         .filter-btn.active, .filter-btn:hover {
-            background-color: var(--primary);
+            background: var(--primary);
             color: white;
-            border-color: var(--primary);
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-            gap: 15px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
         }
 
         .gallery-item {
             position: relative;
-            border-radius: 8px;
+            height: 250px;
+            border-radius: 15px;
             overflow: hidden;
-            height: 200px;
+            cursor: pointer;
         }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: var(--transition);
+            transition: transform 0.5s;
         }
 
         .gallery-item:hover img {
@@ -561,12 +720,12 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.7);
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
             display: flex;
-            justify-content: center;
-            align-items: center;
+            align-items: flex-end;
+            padding: 20px;
             opacity: 0;
-            transition: var(--transition);
+            transition: opacity 0.3s;
         }
 
         .gallery-item:hover .gallery-overlay {
@@ -575,146 +734,171 @@
 
         .gallery-overlay h4 {
             color: white;
-            text-align: center;
+            font-size: 1.2rem;
         }
 
-        /* Achievements Section */
-        .achievements {
-            background-color: var(--light);
-        }
-
-        .achievements-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 25px;
-        }
-
-        .achievement-card {
-            text-align: center;
-            padding: 30px 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-        }
-
-        .achievement-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .achievement-icon {
-            font-size: 2.5rem;
-            color: var(--secondary);
-            margin-bottom: 15px;
-        }
-
-        /* Testimonials */
-        .testimonials-container {
-            max-width: 800px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        .testimonial-slide {
-            background-color: white;
-            border-radius: 8px;
-            padding: 30px;
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-
-        .testimonial-text {
-            font-style: italic;
-            margin-bottom: 20px;
-            position: relative;
-            font-size: 1.1rem;
-        }
-
-        .testimonial-text::before, .testimonial-text::after {
-            content: '"';
-            font-size: 3rem;
-            color: var(--secondary);
-            position: absolute;
-            opacity: 0.3;
-        }
-
-        .testimonial-text::before {
-            top: -20px;
-            left: -10px;
-        }
-
-        .testimonial-text::after {
-            bottom: -40px;
-            right: -10px;
-        }
-
-        .testimonial-author {
-            display: flex;
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
             align-items: center;
             justify-content: center;
         }
-
-        .author-img {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 15px;
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        
+        .lightbox-content img {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        .lightbox-prev {
+            left: 20px;
+        }
+        
+        .lightbox-next {
+            right: 20px;
         }
 
-        .author-info h4 {
-            margin-bottom: 5px;
-        }
-
-        .author-info p {
-            color: var(--gray);
-            font-size: 0.9rem;
-        }
-
-        /* Admissions Section */
-        .admissions-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .process-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-top: 30px;
-        }
-
-        .step-card {
+        /* Admission Section */
+        .admission-section {
+            background: var(--gradient);
+            color: white;
             text-align: center;
-            padding: 20px;
-            background: white;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
         }
 
-        .step-number {
-            width: 40px;
-            height: 40px;
+        .admission-section .section-title {
+            color: white;
+        }
+
+        .admission-section .section-title::after {
+            background: white;
+        }
+
+        .admission-form {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .admission-form h3 {
+            color: var(--primary);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        /* Multi-step Form Styles */
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .form-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #e2e8f0;
+            z-index: 1;
+        }
+        
+        .step {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step.active {
             background: var(--primary);
             color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 15px;
-            font-weight: bold;
         }
-
-        .enquiry-form {
-            background: white;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: var(--shadow);
+        
+        .step.completed {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .step-label {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            white-space: nowrap;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+        
+        .form-step {
+            display: none;
+        }
+        
+        .form-step.active {
+            display: block;
+        }
+        
+        .form-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
         }
 
         .form-group {
             margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-weight: 600;
         }
 
         .form-group input,
@@ -722,162 +906,140 @@
         .form-group textarea {
             width: 100%;
             padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
             font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
         }
 
         /* Contact Section */
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 30px;
-        }
-
-        .contact-item i {
-            font-size: 1.5rem;
-            color: var(--primary);
-            margin-right: 15px;
-            margin-top: 5px;
-        }
-
-        .map-placeholder {
+        .contact-section {
             background: var(--light);
-            height: 300px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient);
+            border-radius: 50%;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            border-radius: 8px;
-            color: var(--gray);
-        }
-
-        .map-placeholder i {
-            font-size: 3rem;
-            margin-bottom: 15px;
-            color: var(--primary);
-        }
-
-        /* Quick Links */
-        .quick-links {
-            background-color: var(--primary);
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
             color: white;
-            padding: 40px 0;
         }
 
-        .links-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-        }
-
-        .link-group h3 {
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .link-group h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--secondary);
-        }
-
-        .link-group ul li {
-            margin-bottom: 10px;
-        }
-
-        .link-group ul li a {
-            transition: var(--transition);
-        }
-
-        .link-group ul li a:hover {
-            color: var(--secondary);
-            padding-left: 5px;
+        .contact-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
         }
 
         /* Footer */
         footer {
-            background-color: var(--dark);
+            background: var(--dark);
             color: white;
-            padding: 40px 0 20px;
+            padding: 60px 0 20px;
         }
 
-        .footer-content {
+        .footer-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin-bottom: 30px;
+            gap: 40px;
+            margin-bottom: 40px;
         }
 
-        .footer-logo img {
-            height: 60px;
-            margin-bottom: 15px;
-        }
-
-        .footer-about p {
+        .footer-col h3 {
             margin-bottom: 20px;
+            font-size: 1.3rem;
         }
 
-        .footer-links h3, .footer-contact h3 {
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-links h3::after, .footer-contact h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background-color: var(--secondary);
-        }
-
-        .footer-links ul li {
+        .footer-col p,
+        .footer-col a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
             margin-bottom: 10px;
+            transition: color 0.3s;
         }
 
-        .footer-links ul li a {
-            transition: var(--transition);
-        }
-
-        .footer-links ul li a:hover {
+        .footer-col a:hover {
             color: var(--secondary);
-            padding-left: 5px;
-        }
-
-        .footer-contact p {
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-        }
-
-        .footer-contact i {
-            margin-right: 10px;
-            color: var(--secondary);
-            width: 20px;
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
         }
 
         /* Back to Top Button */
-        .back-to-top {
+        .back-top {
             position: fixed;
             bottom: 30px;
             right: 30px;
@@ -887,187 +1049,296 @@
             color: white;
             border: none;
             border-radius: 50%;
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             cursor: pointer;
             display: none;
-            z-index: 1000;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 99;
         }
 
-        .back-to-top:hover {
+        .back-top:hover {
             background: var(--secondary);
-            color: var(--dark);
+            transform: translateY(-5px);
         }
 
-        /* Responsive Styles */
-        @media (max-width: 992px) {
-            .notice-container,
-            .admissions-content,
-            .contact-content {
-                flex-direction: column;
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .programs-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
             
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .about-image {
-                order: -1;
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 768px) {
-            .mobile-menu-btn {
-                display: block;
-            }
-            
             .header-top .container {
-                flex-direction: column; 
+                flex-direction: column;
                 text-align: center;
+                gap: 10px;
             }
 
             .contact-info {
-                margin-bottom: 10px;
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
             }
-            
+
             .contact-info span {
-                display: block;
                 margin-right: 0;
-                margin-bottom: 5px;
             }
-            
+
+            .mobile-menu {
+                display: block;
+            }
+
             .logo {
                 flex-direction: column;
                 text-align: center;
+                gap: 10px;
             }
 
-            .logo img {
-                margin-right: 0;
-                margin-bottom: 10px;
+            .logo-img {
+                width: 50px;
                 height: 50px;
+                font-size: 1.2rem;
             }
 
             .logo-text h1 {
-                font-size: 1.6rem;
+                font-size: 1.5rem;
             }
-            
+
+            .logo-text p {
+                font-size: 0.75rem;
+            }
+
             nav ul {
                 position: fixed;
                 top: 0;
                 right: -100%;
                 width: 280px;
                 height: 100vh;
-                background-color: white;
+                background: white;
                 flex-direction: column;
-                padding: 80px 20px 20px;
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-                transition: var(--transition);
-                z-index: 999;
+                padding: 80px 30px;
+                box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+                transition: right 0.3s;
+                gap: 0;
             }
-            
+
+            nav ul li {
+                width: 100%;
+                padding: 15px 0;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
             nav ul.active {
                 right: 0;
             }
-            
-            nav ul li {
-                margin: 0 0 15px;
+
+            .hero {
+                padding: 80px 0;
             }
-            
-            .dropdown-content {
-                position: static;
-                opacity: 1;
-                visibility: visible;
-                transform: none;
-                box-shadow: none;
-                padding-left: 20px;
-                display: none;
-            }
-            
-            .dropdown.active .dropdown-content {
-                display: block;
-            }
-            
+
             .hero h2 {
                 font-size: 2rem;
             }
-            
+
             .hero p {
                 font-size: 1rem;
+                padding: 0 10px;
             }
-            
-            .hero-btns {
+
+            .btn-group {
                 flex-direction: column;
-                align-items: center;
-            }
-            
-            .hero-btns .btn {
-                width: 100%;
-                max-width: 250px;
-                margin-bottom: 10px;
+                align-items: stretch;
+                padding: 0 20px;
             }
 
-            .curriculum-grid,
-            .process-steps {
-                grid-template-columns: 1fr;
-            }
-            
-            .tab-btn {
-                padding: 10px 15px;
-                font-size: 0.9rem;
-            }
-
-            .admissions-content,
-            .contact-content {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 576px) {
             .section {
-                padding: 40px 0;
+                padding: 50px 0;
             }
-            
+
             .section-title {
-                font-size: 1.5rem;
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .feature-card {
+                padding: 30px 20px;
+            }
+
+            .message-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
             }
             
-            .faculty-grid, .gallery-grid {
+            .principal-photo {
+                order: -1;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .about-img {
+                order: -1;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .stat-card {
+                padding: 20px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .programs-grid {
                 grid-template-columns: 1fr;
             }
 
-            .testimonial-author {
-                flex-direction: column;
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
             }
 
-            .author-img {
-                margin-right: 0;
-                margin-bottom: 10px;
+            .admission-form {
+                padding: 30px 20px;
+                margin: 20px;
             }
 
-            .btn {
-                padding: 10px 20px;
-                font-size: 0.9rem;
+            .form-steps {
+                margin-bottom: 50px;
+            }
+            
+            .step-label {
+                font-size: 0.7rem;
             }
 
-            .back-to-top {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .back-top {
                 bottom: 20px;
                 right: 20px;
                 width: 45px;
                 height: 45px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 1.6rem;
+            }
+
+            .hero p {
+                font-size: 0.9rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .feature-card h3 {
+                font-size: 1.2rem;
+            }
+
+            .program-img {
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            .program-content {
+                padding: 20px;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+
+            .admission-form {
+                padding: 20px 15px;
+            }
+
+            .admission-form h3 {
+                font-size: 1.4rem;
+            }
+
+            .btn {
+                padding: 12px 24px;
+                font-size: 0.95rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header Top -->
+    <!-- News Ticker -->
+    <div class="news-ticker">
+        <div class="container ticker-container">
+            <div class="ticker-label">Latest News</div>
+            <div class="ticker-content">
+                <ul class="ticker-list">
+                    <li>Admissions open for Academic Year 2024-25 | Apply now!</li>
+                    <li>Annual Sports Day scheduled for March 15, 2024</li>
+                    <li>SSVM students win 3 gold medals at State Science Olympiad</li>
+                    <li>Parent-Teacher meeting on February 28, 2024</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header and other sections remain the same -->
     <div class="header-top">
         <div class="container">
             <div class="contact-info">
-                <span><i class="fas fa-phone"></i> +1 (555) 123-4567</span>
-                <span><i class="fas fa-envelope"></i> info@brightfutureschool.edu</span>
+                <span><i class="fas fa-phone"></i> +91 1234567890</span>
+                <span><i class="fas fa-envelope"></i> info@ssvmschool.edu</span>
             </div>
-            <div class="social-icons">
+            <div class="social-links">
                 <a href="#"><i class="fab fa-facebook-f"></i></a>
                 <a href="#"><i class="fab fa-twitter"></i></a>
                 <a href="#"><i class="fab fa-instagram"></i></a>
@@ -1076,44 +1347,26 @@
         </div>
     </div>
 
-    <!-- Main Header -->
     <header>
         <div class="main-header">
             <div class="container">
                 <div class="logo">
-                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB4PSI1MCIgeT0iNTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjMWE0YjhjIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSIzMCIgZmlsbD0iI2Y4YjczOSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTE1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPkJGPC90ZXh0Pjwvc3ZnPg==" alt="School Logo">
+                    <div class="logo-img">SSVM</div>
                     <div class="logo-text">
-                        <h1>Bright Future International School</h1>
-                        <p>Empowering Students for a Brighter Tomorrow</p>
+                        <h1>SSVM High School</h1>
+                        <p>Excellence in Education</p>
                     </div>
                 </div>
-                <div class="mobile-menu-btn">
+                <div class="mobile-menu">
                     <i class="fas fa-bars"></i>
                 </div>
                 <nav>
                     <ul>
                         <li><a href="#home">Home</a></li>
-                        <li class="dropdown">
-                            <a href="#about">About Us <i class="fas fa-chevron-down"></i></a>
-                            <ul class="dropdown-content">
-                                <li><a href="#history">History</a></li>
-                                <li><a href="#vision">Vision & Mission</a></li>
-                                <li><a href="#principal">Principal's Message</a></li>
-                                <li><a href="#management">Management</a></li>
-                            </ul>
-                        </li>
-                        <li class="dropdown">
-                            <a href="#academics">Academics <i class="fas fa-chevron-down"></i></a>
-                            <ul class="dropdown-content">
-                                <li><a href="#curriculum">Curriculum</a></li>
-                                <li><a href="#subjects">Subjects</a></li>
-                                <li><a href="#exams">Examinations</a></li>
-                                <li><a href="#results">Results</a></li>
-                            </ul>
-                        </li>
-                        <li><a href="#faculty">Faculty</a></li>
-                        <li><a href="#admissions">Admissions</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#academics">Academics</a></li>
                         <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#admissions">Admissions</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </nav>
@@ -1121,609 +1374,664 @@
         </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero Section with Video Background -->
     <section class="hero" id="home">
-        <div class="container">
-            <h2>Welcome to Bright Future International School</h2>
-            <p>Where we nurture young minds to become global citizens with strong values, academic excellence, and a passion for lifelong learning.</p>
-            <div class="hero-btns">
-                <a href="#admissions" class="btn">Admission Enquiry</a>
+        <div class="hero-content container">
+            <h2>Welcome to SSVM High School</h2>
+            <p>Nurturing young minds for a brighter future through quality education, innovation, and excellence</p>
+            <div class="btn-group">
+                <a href="#admissions" class="btn btn-primary">Apply Now</a>
                 <a href="#about" class="btn btn-secondary">Learn More</a>
             </div>
         </div>
     </section>
 
-    <!-- Notice Board & Events -->
-    <section class="section notice-board">
+    <!-- Principal's Message Section -->
+    <section class="principal-message">
         <div class="container">
-            <h2 class="section-title">Notices & Announcements</h2>
-            <div class="notice-container">
-                <div class="notice-main">
-                    <div class="notice-scroll">
-                        <div class="notice-item">
-                            <div class="notice-date">June 15, 2023</div>
-                            <h3 class="notice-title">Summer Vacation Schedule</h3>
-                            <p>School will remain closed for summer vacation from June 20 to July 10. Classes will resume on July 11.</p>
-                        </div>
-                        <div class="notice-item">
-                            <div class="notice-date">June 10, 2023</div>
-                            <h3 class="notice-title">Annual Sports Day</h3>
-                            <p>Our Annual Sports Day will be held on June 25. All parents are cordially invited to attend.</p>
-                        </div>
-                        <div class="notice-item">
-                            <div class="notice-date">June 5, 2023</div>
-                            <h3 class="notice-title">PTA Meeting</h3>
-                            <p>The next PTA meeting is scheduled for June 18 at 10:00 AM in the school auditorium.</p>
-                        </div>
-                        <div class="notice-item">
-                            <div class="notice-date">June 1, 2023</div>
-                            <h3 class="notice-title">Science Exhibition</h3>
-                            <p>Students from grades 6-10 will participate in the Inter-School Science Exhibition on June 30.</p>
-                        </div>
-                    </div>
+            <h2 class="section-title">Principal's Message</h2>
+            <div class="message-container">
+                <div class="principal-photo">
+                    <img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=500" alt="Principal">
                 </div>
-                <div class="notice-sidebar">
-                    <div class="upcoming-events">
-                        <h3>Upcoming Events</h3>
-                        <div class="event-item">
-                            <div class="event-date">
-                                <div class="event-day">25</div>
-                                <div class="event-month">Jun</div>
-                            </div>
-                            <div class="event-details">
-                                <h4>Annual Sports Day</h4>
-                                <p>9:00 AM - School Ground</p>
-                            </div>
-                        </div>
-                        <div class="event-item">
-                            <div class="event-date">
-                                <div class="event-day">30</div>
-                                <div class="event-month">Jun</div>
-                            </div>
-                            <div class="event-details">
-                                <h4>Science Exhibition</h4>
-                                <p>10:00 AM - Science Block</p>
-                            </div>
-                        </div>
-                        <div class="event-item">
-                            <div class="event-date">
-                                <div class="event-day">05</div>
-                                <div class="event-month">Jul</div>
-                            </div>
-                            <div class="event-details">
-                                <h4>Parent-Teacher Meeting</h4>
-                                <p>2:00 PM - Classrooms</p>
-                            </div>
-                        </div>
-                    </div>
+                <div class="message-content">
+                    <h3>Shaping Future Leaders</h3>
+                    <p>At SSVM High School, we believe in nurturing not just academic excellence but also character, creativity, and critical thinking. Our dedicated faculty and state-of-the-art facilities provide an environment where every student can discover their potential and excel.</p>
+                    <p>We focus on holistic development, ensuring our students are prepared not just for exams, but for life. Our curriculum blends traditional values with modern teaching methodologies to create well-rounded individuals ready to face the challenges of the 21st century.</p>
+                    <p class="principal-signature">- Dr. R. Sharma, Principal</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section class="section" id="about">
+    <!-- Features Section remains the same -->
+    <section class="section">
         <div class="container">
-            <h2 class="section-title">About Our School</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Welcome to Bright Future International School</h3>
-                    <p>Established in 1995, Bright Future International School has been at the forefront of providing quality education that combines academic excellence with holistic development. Our campus spans over 10 acres with state-of-the-art facilities that create an ideal learning environment.</p>
-                    <p>We believe in nurturing each child's unique talents and abilities while instilling strong moral values and a sense of social responsibility. Our dedicated faculty and innovative teaching methodologies ensure that our students are well-prepared to face the challenges of the modern world.</p>
-                    <a href="#" class="btn">Read More</a>
-                </div>
-                <div class="about-image">
-                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="School Building">
-                </div>
-            </div>
-            <div class="about-features">
-                <div class="card feature-card">
+            <h2 class="section-title">Why Choose SSVM?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
                     <div class="feature-icon">
-                        <i class="fas fa-graduation-cap"></i>
+                        <i class="fas fa-chalkboard-teacher"></i>
                     </div>
-                    <h3>Academic Excellence</h3>
-                    <p>Consistently ranked among top schools with outstanding board results.</p>
+                    <h3>Expert Faculty</h3>
+                    <p>Highly qualified and experienced teachers dedicated to student success</p>
                 </div>
-                <div class="card feature-card">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Modern Labs</h3>
+                    <p>State-of-the-art science and computer laboratories for practical learning</p>
+                </div>
+                <div class="feature-card">
                     <div class="feature-icon">
                         <i class="fas fa-trophy"></i>
                     </div>
-                    <h3>Sports & Activities</h3>
-                    <p>Comprehensive sports program with state-level achievements.</p>
+                    <h3>Sports Excellence</h3>
+                    <p>Comprehensive sports programs to develop physical fitness and teamwork</p>
                 </div>
-                <div class="card feature-card">
+                <div class="feature-card">
                     <div class="feature-icon">
-                        <i class="fas fa-flask"></i>
+                        <i class="fas fa-book-reader"></i>
                     </div>
-                    <h3>Modern Labs</h3>
-                    <p>Well-equipped science, computer, and language laboratories.</p>
-                </div>
-                <div class="card feature-card">
-                    <div class="feature-icon">
-                        <i class="fas fa-globe"></i>
-                    </div>
-                    <h3>Global Perspective</h3>
-                    <p>International exchange programs and global curriculum.</p>
+                    <h3>Rich Library</h3>
+                    <p>Extensive collection of books and digital resources for research</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Academics Section -->
-    <section class="section academics" id="academics">
+    <!-- Upcoming Events Section -->
+    <section class="events-section">
         <div class="container">
-            <h2 class="section-title">Our Academics</h2>
-            <div class="academics-tabs">
-                <button class="tab-btn active" data-tab="curriculum">Curriculum</button>
-                <button class="tab-btn" data-tab="subjects">Subjects</button>
-                <button class="tab-btn" data-tab="exams">Examinations</button>
-            </div>
-            <div class="tab-content active" id="curriculum">
-                <div class="curriculum-grid">
-                    <div class="card curriculum-card">
-                        <h3>Primary School (Grades 1-5)</h3>
-                        <p>Our primary curriculum focuses on building strong foundational skills in literacy, numeracy, and scientific thinking through experiential learning.</p>
-                        <ul>
-                            <li>English Language Arts</li>
-                            <li>Mathematics</li>
-                            <li>Environmental Studies</li>
-                            <li>Art & Music</li>
-                            <li>Physical Education</li>
-                        </ul>
+            <h2 class="section-title">Upcoming Events</h2>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">
+                        <div class="event-day">15</div>
+                        <div class="event-month">March</div>
                     </div>
-                    <div class="card curriculum-card">
-                        <h3>Middle School (Grades 6-8)</h3>
-                        <p>The middle school curriculum introduces specialized subjects while continuing to develop critical thinking and problem-solving skills.</p>
-                        <ul>
-                            <li>English, Hindi, French</li>
-                            <li>Mathematics, Science</li>
-                            <li>Social Studies</li>
-                            <li>Computer Science</li>
-                            <li>Visual & Performing Arts</li>
-                        </ul>
+                    <div class="event-content">
+                        <h3>Annual Sports Day</h3>
+                        <p>Join us for our exciting annual sports competition with various track and field events.</p>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 9:00 AM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> School Ground</span>
+                        </div>
                     </div>
-                    <div class="card curriculum-card">
-                        <h3>High School (Grades 9-12)</h3>
-                        <p>Our high school offers both Science and Commerce streams with comprehensive preparation for board examinations and competitive tests.</p>
-                        <ul>
-                            <li>Science (PCM/PCB)</li>
-                            <li>Commerce</li>
-                            <li>Humanities</li>
-                            <li>Computer Science</li>
-                            <li>Physical Education</li>
-                        </ul>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">
+                        <div class="event-day">28</div>
+                        <div class="event-month">Feb</div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Parent-Teacher Meeting</h3>
+                        <p>Discuss your child's progress with teachers and get valuable feedback.</p>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 2:00 PM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> School Auditorium</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">
+                        <div class="event-day">05</div>
+                        <div class="event-month">April</div>
+                    </div>
+                    <div class="event-content">
+                        <h3>Science Exhibition</h3>
+                        <p>Students showcase their innovative science projects and experiments.</p>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 10:00 AM</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Science Block</span>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="tab-content" id="subjects">
-                <p>We offer a wide range of subjects across all grade levels, with specialized options available in higher classes. Our curriculum is designed to provide both breadth and depth of knowledge.</p>
-                <div class="curriculum-grid">
-                    <div class="card curriculum-card">
-                        <h3>Languages</h3>
-                        <ul>
-                            <li>English</li>
-                            <li>Hindi</li>
-                            <li>French</li>
-                            <li>Sanskrit</li>
-                        </ul>
-                    </div>
-                    <div class="card curriculum-card">
-                        <h3>Sciences</h3>
-                        <ul>
-                            <li>Physics</li>
-                            <li>Chemistry</li>
-                            <li>Biology</li>
-                            <li>Environmental Science</li>
-                        </ul>
-                    </div>
-                    <div class="card curriculum-card">
-                        <h3>Humanities</h3>
-                        <ul>
-                            <li>History</li>
-                            <li>Geography</li>
-                            <li>Political Science</li>
-                            <li>Economics</li>
-                        </ul>
-                    </div>
+        </div>
+    </section>
+
+    <!-- About Section remains the same -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <h2 class="section-title">About SSVM High School</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Building Future Leaders Since 1985</h3>
+                    <p>SSVM High School has been a beacon of quality education for over three decades. We are committed to providing a nurturing environment where students can discover their potential and excel academically, socially, and personally.</p>
+                    <p>Our curriculum is designed to blend traditional values with modern teaching methodologies, ensuring holistic development of every student. We focus on character building, critical thinking, and creativity.</p>
+                    <a href="#" class="btn btn-primary">Read More</a>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?w=800" alt="School Building">
                 </div>
             </div>
-            <div class="tab-content" id="exams">
-                <p>Our examination system is designed to assess not just rote learning but also conceptual understanding and application skills. We follow a continuous and comprehensive evaluation pattern.</p>
-                <div class="curriculum-grid">
-                    <div class="card curriculum-card">
-                        <h3>Assessment Pattern</h3>
-                        <ul>
-                            <li>Formative Assessments (40%)</li>
-                            <li>Summative Assessments (60%)</li>
-                            <li>Practical/Project Work</li>
-                            <li>Internal Assessment</li>
-                        </ul>
-                    </div>
-                    <div class="card curriculum-card">
-                        <h3>Exam Schedule</h3>
-                        <ul>
-                            <li>Periodic Tests (Twice a term)</li>
-                            <li>Half-Yearly Examinations</li>
-                            <li>Annual Examinations</li>
-                            <li>Pre-Board Tests (Class 10 & 12)</li>
-                        </ul>
-                    </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">2000+</div>
+                    <p>Students</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <p>Teachers</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">35+</div>
+                    <p>Years Legacy</p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Faculty Section -->
-    <section class="section" id="faculty">
+    <section class="faculty-section">
         <div class="container">
             <h2 class="section-title">Our Faculty</h2>
             <div class="faculty-grid">
-                <div class="card faculty-card">
-                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Dr. Sarah Johnson" class="faculty-img">
-                    <h3 class="faculty-name">Dr. Sarah Johnson</h3>
-                    <p class="faculty-subject">Principal</p>
-                    <p>PhD in Educational Leadership with 25+ years of experience.</p>
+                <div class="faculty-card">
+                    <div class="faculty-photo">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="faculty-content">
+                        <h3>Dr. R. Sharma</h3>
+                        <div class="faculty-subject">Principal & Physics</div>
+                        <p>PhD in Physics with 25+ years of teaching experience</p>
+                        <div class="faculty-exp">Experience: 25 years</div>
+                    </div>
                 </div>
-                <div class="card faculty-card">
-                    <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Mr. Robert Chen" class="faculty-img">
-                    <h3 class="faculty-name">Mr. Robert Chen</h3>
-                    <p class="faculty-subject">Mathematics</p>
-                    <p>M.Sc. in Mathematics with specialization in pedagogy.</p>
+                <div class="faculty-card">
+                    <div class="faculty-photo">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="faculty-content">
+                        <h3>Ms. A. Verma</h3>
+                        <div class="faculty-subject">Mathematics</div>
+                        <p>M.Sc. in Mathematics with specialization in Algebra</p>
+                        <div class="faculty-exp">Experience: 15 years</div>
+                    </div>
                 </div>
-                <div class="card faculty-card">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Ms. Emily Watson" class="faculty-img">
-                    <h3 class="faculty-name">Ms. Emily Watson</h3>
-                    <p class="faculty-subject">Science</p>
-                    <p>M.Sc. in Physics with 15 years of teaching experience.</p>
+                <div class="faculty-card">
+                    <div class="faculty-photo">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="faculty-content">
+                        <h3>Mr. S. Kumar</h3>
+                        <div class="faculty-subject">Chemistry</div>
+                        <p>M.Sc. in Chemistry with research background</p>
+                        <div class="faculty-exp">Experience: 18 years</div>
+                    </div>
                 </div>
-                <div class="card faculty-card">
-                    <img src="https://images.unsplash.com/photo-1566753323558-f4e0952af115?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Mr. David Kumar" class="faculty-img">
-                    <h3 class="faculty-name">Mr. David Kumar</h3>
-                    <p class="faculty-subject">Social Studies</p>
-                    <p>MA in History with expertise in interactive teaching methods.</p>
+                <div class="faculty-card">
+                    <div class="faculty-photo">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="faculty-content">
+                        <h3>Mrs. P. Singh</h3>
+                        <div class="faculty-subject">English Literature</div>
+                        <p>MA in English with specialization in British Literature</p>
+                        <div class="faculty-exp">Experience: 12 years</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section class="section gallery" id="gallery">
+    <!-- Academics Section remains the same -->
+    <section class="section academics-section" id="academics">
+        <div class="container">
+            <h2 class="section-title">Academic Programs</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-img">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Primary Education</h3>
+                        <p>Classes 1-5 with focus on fundamental skills and creative development</p>
+                        <ul>
+                            <li>Interactive Learning</li>
+                            <li>Activity-Based Education</li>
+                            <li>Skill Development</li>
+                            <li>Value Education</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-img">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Secondary Education</h3>
+                        <p>Classes 6-10 preparing students for board examinations</p>
+                        <ul>
+                            <li>CBSE Curriculum</li>
+                            <li>Subject Specialization</li>
+                            <li>Practical Learning</li>
+                            <li>Career Guidance</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-img">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Senior Secondary</h3>
+                        <p>Classes 11-12 with Science and Commerce streams</p>
+                        <ul>
+                            <li>Stream Selection</li>
+                            <li>Competitive Exam Prep</li>
+                            <li>Advanced Labs</li>
+                            <li>College Counseling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section with Filters and Lightbox -->
+    <section class="section gallery-section" id="gallery">
         <div class="container">
             <h2 class="section-title">School Gallery</h2>
             <div class="gallery-filters">
                 <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="classroom">Classrooms</button>
                 <button class="filter-btn" data-filter="sports">Sports</button>
-                <button class="filter-btn" data-filter="academics">Academics</button>
-                <button class="filter-btn" data-filter="infrastructure">Infrastructure</button>
+                <button class="filter-btn" data-filter="events">Events</button>
+                <button class="filter-btn" data-filter="campus">Campus</button>
             </div>
             <div class="gallery-grid">
-                <div class="gallery-item" data-category="events">
-                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Annual Day">
+                <div class="gallery-item" data-category="classroom">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600" alt="Classroom">
                     <div class="gallery-overlay">
-                        <h4>Annual Day Celebration</h4>
+                        <h4>Modern Classrooms</h4>
                     </div>
                 </div>
                 <div class="gallery-item" data-category="sports">
-                    <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Sports Day">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600" alt="Sports">
                     <div class="gallery-overlay">
-                        <h4>Annual Sports Day</h4>
+                        <h4>Sports Activities</h4>
                     </div>
                 </div>
-                <div class="gallery-item" data-category="academics">
-                    <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Science Lab">
+                <div class="gallery-item" data-category="classroom">
+                    <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=600" alt="Library">
                     <div class="gallery-overlay">
-                        <h4>Science Laboratory</h4>
+                        <h4>Library</h4>
                     </div>
                 </div>
-                <div class="gallery-item" data-category="infrastructure">
-                    <img src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="School Building">
+                <div class="gallery-item" data-category="classroom">
+                    <img src="https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=600" alt="Science Lab">
                     <div class="gallery-overlay">
-                        <h4>School Campus</h4>
+                        <h4>Science Lab</h4>
                     </div>
                 </div>
                 <div class="gallery-item" data-category="events">
-                    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Art Exhibition">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600" alt="Events">
                     <div class="gallery-overlay">
-                        <h4>Art Exhibition</h4>
+                        <h4>Annual Events</h4>
                     </div>
                 </div>
-                <div class="gallery-item" data-category="academics">
-                    <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Computer Lab">
+                <div class="gallery-item" data-category="campus">
+                    <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=600" alt="Campus">
                     <div class="gallery-overlay">
-                        <h4>Computer Laboratory</h4>
+                        <h4>Campus View</h4>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Achievements Section -->
-    <section class="section achievements">
-        <div class="container">
-            <h2 class="section-title">Our Achievements</h2>
-            <div class="achievements-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h3>Best School Award 2023</h3>
-                    <p>Recognized as the best international school in the state</p>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-medal"></i>
-                    </div>
-                    <h3>Sports Excellence</h3>
-                    <p>State champions in basketball and athletics</p>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>100% Results</h3>
-                    <p>Consistent 100% board exam results for 5 years</p>
-                </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">
-                        <i class="fas fa-flask"></i>
-                    </div>
-                    <h3>Science Olympiad</h3>
-                    <p>National level winners in Science Olympiad</p>
-                </div>
-            </div>
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <div class="lightbox-close">&times;</div>
+        <div class="lightbox-nav lightbox-prev">&lt;</div>
+        <div class="lightbox-content">
+            <img src="" alt="">
         </div>
-    </section>
+        <div class="lightbox-nav lightbox-next">&gt;</div>
+    </div>
 
-    <!-- Testimonials Section -->
-    <section class="section">
+    <!-- Enhanced Admissions Section with Multi-step Form -->
+    <section class="section admission-section" id="admissions">
         <div class="container">
-            <h2 class="section-title">What Parents & Students Say</h2>
-            <div class="testimonials-container">
-                <div class="testimonial-slide">
-                    <div class="testimonial-text">
-                        <p>Bright Future School has provided an excellent learning environment for my daughter. The teachers are dedicated, and the curriculum is well-balanced between academics and extracurricular activities.</p>
+            <h2 class="section-title">Admissions Open</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 20px;">Join SSVM High School for Academic Year 2024-25</p>
+            
+            <div class="admission-form">
+                <h3>Apply Now</h3>
+                
+                <!-- Form Steps -->
+                <div class="form-steps">
+                    <div class="step active" data-step="1">
+                        1
+                        <div class="step-label">Personal Info</div>
                     </div>
-                    <div class="testimonial-author">
-                        <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Mrs. Sharma" class="author-img">
-                        <div class="author-info">
-                            <h4>Mrs. Sharma</h4>
-                            <p>Parent of Grade 8 Student</p>
-                        </div>
+                    <div class="step" data-step="2">
+                        2
+                        <div class="step-label">Academic Info</div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Admissions Section -->
-    <section class="section" id="admissions">
-        <div class="container">
-            <h2 class="section-title">Admissions</h2>
-            <div class="admissions-content">
-                <div class="admissions-process">
-                    <h3>Admission Process</h3>
-                    <div class="process-steps">
-                        <div class="step-card">
-                            <div class="step-number">1</div>
-                            <h4>Inquiry</h4>
-                            <p>Submit online inquiry form or visit school</p>
-                        </div>
-                        <div class="step-card">
-                            <div class="step-number">2</div>
-                            <h4>Assessment</h4>
-                            <p>Student interaction and assessment</p>
-                        </div>
-                        <div class="step-card">
-                            <div class="step-number">3</div>
-                            <h4>Documentation</h4>
-                            <p>Submit required documents</p>
-                        </div>
-                        <div class="step-card">
-                            <div class="step-number">4</div>
-                            <h4>Confirmation</h4>
-                            <p>Fee payment and admission confirmation</p>
-                        </div>
+                    <div class="step" data-step="3">
+                        3
+                        <div class="step-label">Documents</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        4
+                        <div class="step-label">Review</div>
                     </div>
                 </div>
                 
-                <div class="admission-form">
-                    <h3>Admission Enquiry Form</h3>
-                    <form class="enquiry-form">
-                        <div class="form-group">
-                            <input type="text" placeholder="Student Name" required>
+                <!-- Step 1: Personal Information -->
+                <div class="form-step active" id="step-1">
+                    <div class="form-group">
+                        <label>Student Name *</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Date of Birth *</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select required>
+                            <option value="">Select Gender</option>
+                            <option>Male</option>
+                            <option>Female</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Parent/Guardian Name *</label>
+                        <input type="text" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Relationship *</label>
+                        <select required>
+                            <option value="">Select Relationship</option>
+                            <option>Father</option>
+                            <option>Mother</option>
+                            <option>Guardian</option>
+                        </select>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary" disabled>Previous</button>
+                        <button type="button" class="btn btn-primary next-step" data-next="2">Next</button>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Academic Information -->
+                <div class="form-step" id="step-2">
+                    <div class="form-group">
+                        <label>Class Applying For *</label>
+                        <select required>
+                            <option value="">Select Class</option>
+                            <option>Nursery</option>
+                            <option>LKG</option>
+                            <option>UKG</option>
+                            <option>Class 1</option>
+                            <option>Class 2</option>
+                            <option>Class 3</option>
+                            <option>Class 4</option>
+                            <option>Class 5</option>
+                            <option>Class 6</option>
+                            <option>Class 7</option>
+                            <option>Class 8</option>
+                            <option>Class 9</option>
+                            <option>Class 10</option>
+                            <option>Class 11</option>
+                            <option>Class 12</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Previous School (if any)</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Class Attended</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Stream (For Class 11-12)</label>
+                        <select>
+                            <option value="">Select Stream</option>
+                            <option>Science</option>
+                            <option>Commerce</option>
+                            <option>Arts</option>
+                        </select>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="1">Previous</button>
+                        <button type="button" class="btn btn-primary next-step" data-next="3">Next</button>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Contact Information & Documents -->
+                <div class="form-step" id="step-3">
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Address *</label>
+                        <textarea rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Birth Certificate *</label>
+                        <input type="file" accept=".pdf,.jpg,.png" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Previous Marksheet</label>
+                        <input type="file" accept=".pdf,.jpg,.png">
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Student Photo</label>
+                        <input type="file" accept=".jpg,.png">
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="2">Previous</button>
+                        <button type="button" class="btn btn-primary next-step" data-next="4">Next</button>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Review & Submit -->
+                <div class="form-step" id="step-4">
+                    <div class="form-group">
+                        <h4>Please review your information:</h4>
+                        <div id="review-content">
+                            <!-- Review content will be populated by JavaScript -->
                         </div>
-                        <div class="form-group">
-                            <input type="text" placeholder="Parent Name" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" placeholder="Email" required>
-                        </div>
-                        <div class="form-group">
-                            <input type="tel" placeholder="Phone Number" required>
-                        </div>
-                        <div class="form-group">
-                            <select required>
-                                <option value="">Select Grade</option>
-                                <option value="1">Grade 1</option>
-                                <option value="2">Grade 2</option>
-                                <option value="3">Grade 3</option>
-                                <option value="4">Grade 4</option>
-                                <option value="5">Grade 5</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <textarea placeholder="Message" rows="4"></textarea>
-                        </div>
-                        <button type="submit" class="btn">Submit Enquiry</button>
-                    </form>
+                    </div>
+                    <div class="form-group">
+                        <label>Additional Message (Optional)</label>
+                        <textarea rows="4"></textarea>
+                    </div>
+                    <div class="form-navigation">
+                        <button type="button" class="btn btn-secondary prev-step" data-prev="3">Previous</button>
+                        <button type="submit" class="submit-btn">Submit Application</button>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact Section with Map -->
     <section class="section contact-section" id="contact">
         <div class="container">
             <h2 class="section-title">Contact Us</h2>
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">
                         <i class="fas fa-map-marker-alt"></i>
-                        <div>
-                            <h4>Address</h4>
-                            <p>123 Education Lane, Knowledge City, 12345</p>
-                        </div>
                     </div>
-                    <div class="contact-item">
+                    <h3>Address</h3>
+                    <p>123 Education Street<br>Knowledge City, KC 12345</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
                         <i class="fas fa-phone"></i>
-                        <div>
-                            <h4>Phone</h4>
-                            <p>+1 (555) 123-4567</p>
-                        </div>
                     </div>
-                    <div class="contact-item">
+                    <h3>Phone</h3>
+                    <p>+91 1234567890<br>+91 9876543210</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
                         <i class="fas fa-envelope"></i>
-                        <div>
-                            <h4>Email</h4>
-                            <p>info@brightfutureschool.edu</p>
-                        </div>
                     </div>
-                    <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>info@ssvmschool.edu<br>admissions@ssvmschool.edu</p>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">
                         <i class="fas fa-clock"></i>
-                        <div>
-                            <h4>School Hours</h4>
-                            <p>Monday - Friday: 8:00 AM - 3:00 PM</p>
-                        </div>
                     </div>
+                    <h3>Office Hours</h3>
+                    <p>Monday - Friday: 8:00 AM - 4:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
                 </div>
-                <div class="contact-map">
-                    <div class="map-placeholder">
-                        <i class="fas fa-map"></i>
-                        <p>Interactive Map Here</p>
-                        <small>Google Maps integration can be added here</small>
-                    </div>
-                </div>
+            </div>
+            
+            <!-- Embedded Map -->
+            <div style="margin-top: 50px; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.366247121209!2d77.20985731508245!3d28.62888298242225!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1647851554385!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </section>
 
-    <!-- Quick Links Section -->
-    <section class="quick-links">
-        <div class="container">
-            <div class="links-grid">
-                <div class="link-group">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#academics">Academics</a></li>
-                        <li><a href="#admissions">Admissions</a></li>
-                        <li><a href="#faculty">Faculty</a></li>
-                    </ul>
-                </div>
-                <div class="link-group">
-                    <h3>Resources</h3>
-                    <ul>
-                        <li><a href="#">School Calendar</a></li>
-                        <li><a href="#">Downloads</a></li>
-                        <li><a href="#gallery">Photo Gallery</a></li>
-                        <li><a href="#">News & Events</a></li>
-                        <li><a href="#">Careers</a></li>
-                    </ul>
-                </div>
-                <div class="link-group">
-                    <h3>Information</h3>
-                    <ul>
-                        <li><a href="#">School Policies</a></li>
-                        <li><a href="#">Fee Structure</a></li>
-                        <li><a href="#">Transportation</a></li>
-                        <li><a href="#">School Uniform</a></li>
-                        <li><a href="#contact">Contact Us</a></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+    <!-- Enhanced Footer with Newsletter -->
     <footer>
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-about">
-                    <div class="footer-logo">
-                        <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj48cmVjdCB4PSI1MCIgeT0iNTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjZmZmIi8+PGNpcmNsZSBjeD0iMTAwIiBjeT0iMTAwIiByPSIzMCIgZmlsbD0iI2Y4YjczOSIvPjx0ZXh0IHg9IjEwMCIgeT0iMTE1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMxYTRiOGMiPkJGPC90ZXh0Pjwvc3ZnPg==" alt="School Logo">
-                    </div>
-                    <p>Bright Future International School is committed to providing quality education that empowers students to become responsible global citizens.</p>
-                    <div class="social-icons">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>SSVM High School</h3>
+                    <p>Excellence in Education since 1985. We are committed to nurturing young minds for a brighter future through quality education, innovation, and excellence.</p>
+                    <div class="social-links">
                         <a href="#"><i class="fab fa-facebook-f"></i></a>
                         <a href="#"><i class="fab fa-twitter"></i></a>
                         <a href="#"><i class="fab fa-instagram"></i></a>
                         <a href="#"><i class="fab fa-youtube"></i></a>
                     </div>
                 </div>
-                <div class="footer-links">
-                    <h3>Important Links</h3>
-                    <ul>
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#about">About Us</a></li>
-                        <li><a href="#academics">Academics</a></li>
-                        <li><a href="#admissions">Admissions</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#academics">Academics</a>
+                    <a href="#admissions">Admissions</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#contact">Contact</a>
                 </div>
-                <div class="footer-contact">
-                    <h3>Contact Us</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> 123 Education Lane, Knowledge City, 12345</p>
-                    <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
-                    <p><i class="fas fa-envelope"></i> info@brightfutureschool.edu</p>
-                    <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 4:00 PM</p>
+                <div class="footer-col">
+                    <h3>Programs</h3>
+                    <a href="#">Primary Education</a>
+                    <a href="#">Secondary Education</a>
+                    <a href="#">Senior Secondary</a>
+                    <a href="#">Sports Programs</a>
+                    <a href="#">Extracurricular Activities</a>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest updates and news.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="Your email address" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: none;">
+                        <button class="submit-btn" style="width: 100%;">Subscribe</button>
+                    </div>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2023 Bright Future International School. All Rights Reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent);"></i> for education</p>
+                <p>&copy; 2024 SSVM High School. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/911234567890" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
     <!-- Back to Top Button -->
-    <button class="back-to-top">↑</button>
+    <button class="back-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
 
     <script>
         // Mobile Menu Toggle
-        const navUl = document.querySelector('nav ul');
-        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-            navUl.classList.toggle('active');
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('active');
         });
 
-        // Tab Functionality
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                tabBtns.forEach(b => b.classList.remove('active'));
-                document.querySelectorAll('.tab-content').forEach(content => {
-                    content.classList.remove('active');
+        // Multi-step Form Navigation
+        const nextButtons = document.querySelectorAll('.next-step');
+        const prevButtons = document.querySelectorAll('.prev-step');
+        const steps = document.querySelectorAll('.step');
+        const formSteps = document.querySelectorAll('.form-step');
+        
+        nextButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const currentStep = document.querySelector('.form-step.active');
+                const nextStepId = this.getAttribute('data-next');
+                const nextStep = document.getElementById(`step-${nextStepId}`);
+                
+                // Update steps
+                steps.forEach(step => {
+                    if (parseInt(step.getAttribute('data-step')) <= parseInt(nextStepId)) {
+                        step.classList.add('completed');
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                    }
                 });
                 
-                btn.classList.add('active');
-                const tabId = btn.getAttribute('data-tab');
-                document.getElementById(tabId).classList.add('active');
+                // Show next step
+                currentStep.classList.remove('active');
+                nextStep.classList.add('active');
+            });
+        });
+        
+        prevButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const currentStep = document.querySelector('.form-step.active');
+                const prevStepId = this.getAttribute('data-prev');
+                const prevStep = document.getElementById(`step-${prevStepId}`);
+                
+                // Update steps
+                steps.forEach(step => {
+                    if (parseInt(step.getAttribute('data-step')) <= parseInt(prevStepId)) {
+                        step.classList.add('active');
+                    } else {
+                        step.classList.remove('active');
+                        step.classList.remove('completed');
+                    }
+                });
+                
+                // Show previous step
+                currentStep.classList.remove('active');
+                prevStep.classList.add('active');
             });
         });
 
         // Gallery Filter
-        const filterBtns = document.querySelectorAll('.filter-btn');
+        const filterButtons = document.querySelectorAll('.filter-btn');
         const galleryItems = document.querySelectorAll('.gallery-item');
         
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Update active button
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
                 
-                const filter = btn.getAttribute('data-filter');
+                const filterValue = this.getAttribute('data-filter');
                 
+                // Filter items
                 galleryItems.forEach(item => {
-                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
                         item.style.display = 'block';
                     } else {
                         item.style.display = 'none';
@@ -1732,47 +2040,82 @@
             });
         });
 
-        // Form Submission Handler
-        document.querySelector('.enquiry-form')?.addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Thank you for your enquiry! We will contact you soon.');
-            this.reset();
+        // Lightbox Functionality
+        const lightbox = document.querySelector('.lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const lightboxClose = lightbox.querySelector('.lightbox-close');
+        const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+        const lightboxNext = lightbox.querySelector('.lightbox-next');
+        const galleryImages = document.querySelectorAll('.gallery-item img');
+        
+        let currentImageIndex = 0;
+        
+        galleryImages.forEach((img, index) => {
+            img.addEventListener('click', function() {
+                currentImageIndex = index;
+                updateLightboxImage();
+                lightbox.classList.add('active');
+            });
+        });
+        
+        lightboxClose.addEventListener('click', function() {
+            lightbox.classList.remove('active');
+        });
+        
+        lightboxPrev.addEventListener('click', function() {
+            currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+            updateLightboxImage();
+        });
+        
+        lightboxNext.addEventListener('click', function() {
+            currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+            updateLightboxImage();
+        });
+        
+        function updateLightboxImage() {
+            lightboxImg.src = galleryImages[currentImageIndex].src;
+        }
+        
+        // Close lightbox when clicking outside the image
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
         });
 
         // Back to Top Button
-        const backToTop = document.querySelector('.back-to-top');
-        window.addEventListener('scroll', () => {
-            backToTop.style.display = window.pageYOffset > 300 ? 'block' : 'none';
+        const backTopBtn = document.querySelector('.back-top');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backTopBtn.style.display = 'flex';
+            } else {
+                backTopBtn.style.display = 'none';
+            }
+        });
+        
+        backTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
         });
 
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
                 const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
+                const targetSection = document.querySelector(targetId);
                 
-                if (window.innerWidth > 768 || this.closest('.dropdown-content')) {
-                    e.preventDefault();
-                } else if (targetId.includes('#') && window.innerWidth <= 768) {
-                    e.preventDefault();
-                    return;
-                }
+                window.scrollTo({
+                    top: targetSection.offsetTop - 100,
+                    behavior: 'smooth'
+                });
                 
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 100,
-                        behavior: 'smooth'
-                    });
-                    
-                    if (navUl.classList.contains('active')) {
-                         navUl.classList.remove('active');
-                    }
-                }
+                // Close mobile menu if open
+                document.querySelector('nav ul').classList.remove('active');
             });
         });
     </script>
